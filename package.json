@@ -19,7 +19,8 @@
     "start": "node dist/index.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "mcp",
@@ -35,14 +36,15 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/irozhkov-dodo/time-messenger-mcp-server.git"
+    "url": "https://github.com/BarredEwe/time-messenger-mcp-server.git"
   },
   "bugs": {
-    "url": "https://github.com/irozhkov-dodo/time-messenger-mcp-server/issues"
+    "url": "https://github.com/BarredEwe/time-messenger-mcp-server/issues"
   },
-  "homepage": "https://github.com/irozhkov-dodo/time-messenger-mcp-server#readme",
+  "homepage": "https://github.com/BarredEwe/time-messenger-mcp-server#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
+    "dotenv": "^16.4.5",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -55,7 +57,6 @@
   "engines": {
     "node": ">=20.19.0"
   },
-  "private": true,
   "overrides": {
     "esbuild": "0.28.2"
   }

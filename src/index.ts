@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import 'dotenv/config';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import {
@@ -44,15 +45,16 @@ class TimeMcpServer {
       throw new Error('TIME_URL environment variable is required');
     }
 
-    const url = new URL(this.timeUrl);
-    if (url.protocol !== 'https:' || url.origin !== this.timeUrl.replace(/\/$/, '')) {
-      throw new Error('TIME_URL must be an HTTPS origin');
+    if (!this.timeToken && !(this.timeLoginId && this.timePassword)) {
+      throw new Error(
+        'Authentication required: set TIME_TOKEN (Personal Access Token) or TIME_LOGIN_ID + TIME_PASSWORD'
+      );
     }
 
     this.server = new Server(
       {
         name: 'time-mcp-server',
-        version: '1.5.0',
+        version: '1.0.0',
       },
       {
         capabilities: {
@@ -67,12 +69,6 @@ class TimeMcpServer {
   private async ensureClient(): Promise<TimeClient> {
     if (this.client) {
       return this.client;
-    }
-
-    if (!this.timeToken && !(this.timeLoginId && this.timePassword)) {
-      throw new Error(
-        'Authentication required: set TIME_TOKEN (Personal Access Token) or TIME_LOGIN_ID + TIME_PASSWORD'
-      );
     }
 
     if (this.mfaRequired) {

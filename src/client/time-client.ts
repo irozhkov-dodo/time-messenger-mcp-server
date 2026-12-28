@@ -94,7 +94,6 @@ export class TimeClient {
     }
 
     const response = await fetchWithTimeout(url, {
-      redirect: "error",
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'User-Agent': userAgent() },
       body: JSON.stringify(body),
@@ -146,7 +145,6 @@ export class TimeClient {
     };
 
     const response = await fetchWithTimeout(url, {
-      redirect: "error",
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,
