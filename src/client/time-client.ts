@@ -136,7 +136,7 @@ export class TimeClient {
     return response.json() as Promise<T>;
   }
 
-  protected async requestResponse(method: string, path: string, body?: unknown): Promise<Response> {
+  private async requestResponse(method: string, path: string, body?: unknown): Promise<Response> {
     const url = `${this.baseUrl}/api/v4${path}`;
 
     const headers: Record<string, string> = {
